@@ -127,7 +127,7 @@ public class Robot extends TimedRobot {
 
     //If the override is enabled with the trigger held down, take control
     if (m_overrideStick.getTrigger()){
-      m_robotDrive.arcadeDrive(-m_overrideStick.getY(), -m_overrideStick.getX());
+      m_robotDrive.arcadeDrive(m_overrideStick.getY(), -m_overrideStick.getX());
 
       //Launch motor button 3, Stage motor button 2 on override stick
       if (m_overrideStick.getRawButton(3)){
@@ -150,7 +150,7 @@ public class Robot extends TimedRobot {
  
     }  //End override enabled
     else{
-      m_robotDrive.arcadeDrive(-m_stick.getY()*(getThrottle()), -m_stick.getX() * getThrottle());
+      m_robotDrive.arcadeDrive(m_stick.getY()*(getThrottle()), -m_stick.getX() * getThrottle());
 
       if (m_stick.getTrigger()){
         SpinUpLaunchMotor();
